@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BarPath Lab｜槓鈴軌跡分析</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">▣</div><div><b>BarPath Lab</b><small>槓鈴移動軌跡分析</small></div></div>
+  <div class="top-actions"><span class="privacy"><i></i>影片只在本機瀏覽器處理</span><button class="btn ghost" id="helpBtn">操作與算法</button><button class="btn primary" id="importTop">匯入影片</button><input id="fileInput" type="file" accept="video/*" hidden></div>
+</header>
+<main>
+<section class="app-head"><div class="product-logo"><span class="logo-glyph">◫</span><b>BarPath Lab</b></div><div class="mode-switch"><button class="mode active" data-mode="live">● 即時分析</button><button class="mode" data-mode="video">▶ 影像分析</button></div></section>
+<section class="workspace">
+  <article class="panel live-panel">
+    <div class="camera-stage" id="cameraStage"><div class="camera-message"><div class="camera-icon">◌</div><h2 id="cameraTitle">無法開啟相機</h2><p id="cameraSub">請確認相機權限，並使用 HTTPS、Safari 或 Chrome 再試一次。</p></div><span class="camera-status">相機未授權</span></div>
+    <div class="stage-tip">相機開啟後，拖曳方框包住完整槓片。</div>
+    <div class="stage-actions"><button class="btn secondary" id="importVideo">▣ 匯入影片</button><button class="btn ghost" id="chooseFile">選擇檔案</button><button class="btn amber" id="settingsBtn">設定參數</button><button class="btn disabled" id="startBtn" disabled>開始分析</button><button class="btn ghost" id="newSet">新的一組</button></div>
+  </article>
+  <article class="panel chart-panel"><div class="panel-title"><div><span class="kicker">LIVE VELOCITY</span><h2>每一下最大速度</h2><small>紅色未達下限；綠色已達標。</small></div><span class="count-pill">● <b id="repCount">0</b> 下</span></div><div class="chart" id="barChart"><div class="gridline g108"><span>1.08</span></div><div class="gridline g86"><span>0.86</span></div><div class="gridline g65"><span>0.65</span></div><div class="gridline g43"><span>0.43</span></div><div class="gridline g22"><span>0.22</span></div><div class="gridline g00"><span>0.00</span></div><div class="target-line"><span>下限 0.54</span></div><div class="bars" id="bars"></div><div class="chart-empty" id="chartEmpty">網格與最低標準已就緒<br><small>完成第一下後會立即新增長條。</small></div></div></article>
+</section>
+<section class="metrics"><div class="metric"><span>槓片直徑</span><strong><input id="diameter" type="number" value="45" min="1"> <small>cm</small></strong></div><div class="metric"><span>最低標準</span><strong>0.54 <small>m/s</small></strong></div><div class="metric wide"><span>目前向上速度</span><strong id="currentSpeed">0.00 <small>m/s</small></strong><em>等待開始</em></div><div class="metric wide"><span>最新一下最大速度</span><strong id="latestSpeed">— <small>m/s</small></strong></div></section>
+<section class="settings-grid"><article class="panel setup"><div class="section-heading"><span class="kicker">LIVE TRAINING SETUP</span><h2>即時訓練設定與數據</h2></div><label>1｜選擇動作</label><div class="seg"><button class="seg-btn selected">深蹲</button><button class="seg-btn">臥推</button></div><div class="seg variants"><button class="seg-btn selected">Deep squat</button><button class="seg-btn">Parallel squat</button><button class="seg-btn">Squat</button><button class="seg-btn">Shallow squat</button></div><label>2｜重量</label><div class="number-row"><input id="weight" type="number" value="60"><span>kg</span></div><div class="rm-row"><span>對應 RM</span><button class="circle">−</button><b id="rm">5</b><button class="circle">＋</button><span>RM</span></div><label>性別參考</label><div class="seg"><button class="seg-btn selected">男性</button><button class="seg-btn">女性</button></div><label>3｜研究建議值（MPV）</label><div class="mpv"><b>0.54</b><span>m/s</span><small>男性 全蹲 80%1RM 範圍中點；MPV 不等於本工具峰值速度</small></div><div class="adjust"><button>−2</button><button>−1</button><b>0.54</b><button>＋1</button><button>＋2</button></div></article>
+<article class="panel reference"><span class="kicker">RESEARCH REFERENCE · MPV</span><h2>深蹲與臥推研究參考表</h2><p>RM 欄是到力竭的近似平均值，男女速度欄為研究樣本的最小–最大 MPV（m/s）；都不是個人處方。</p><div class="tables"><div><h3>Full squat｜全蹲</h3><table><thead><tr><th>%1RM</th><th>RM 約值*</th><th>女性 MPV</th><th>男性 MPV</th></tr></thead><tbody><tr><td>50%</td><td>約 26RM</td><td>0.51–0.96</td><td>0.59–1.05</td></tr><tr><td>60%</td><td>約 20RM</td><td>0.33–0.88</td><td>0.46–0.94</td></tr><tr><td>70%</td><td>約 15RM</td><td>0.22–0.77</td><td>0.42–0.90</td></tr><tr><td>80%</td><td>約 10RM</td><td>0.20–0.59</td><td>0.20–0.88</td></tr></tbody></table></div><div><h3>Bench press｜臥推</h3><table><thead><tr><th>%1RM</th><th>RM 約值*</th><th>女性 MPV</th><th>男性 MPV</th></tr></thead><tbody><tr><td>50%</td><td>約 26RM</td><td>0.61–1.07</td><td>0.69–1.17</td></tr><tr><td>60%</td><td>約 19RM</td><td>0.35–0.86</td><td>0.41–0.98</td></tr><tr><td>70%</td><td>約 14RM</td><td>0.23–0.77</td><td>0.31–0.80</td></tr><tr><td>80%</td><td>約 9RM</td><td>0.20–0.55</td><td>0.15–0.68</td></tr></tbody></table></div></div><p class="sources">學術來源與限制<br>*RM 是 Nuzzo et al. (2024) 統合研究的最大可完成次數近似平均。男女 MPV 範圍來自 Fernández-Ortega et al. (2022)。個人結果需人工複核。</p></article></section>
+<section class="bottom-grid"><article class="panel info-card"><span class="kicker">WORKFLOW</span><h2>從影片到可讀數據</h2><div class="workflow"><div><b>01</b><span>設定動作與重量</span></div><div><b>02</b><span>框選槓片 ROI</span></div><div><b>03</b><span>開始分析並校正</span></div></div><button class="btn secondary wide-btn" id="demoBtn">使用示範數據</button></article><article class="panel info-card"><span class="kicker">SAVE & SHARE</span><h2>即時分析檔案</h2><p>完成至少一下有效反覆後即可儲存或轉傳。影像與數據只在本機建立。</p><div class="save-row"><button class="btn ghost save-btn" disabled>儲存報告書 PDF</button><button class="btn ghost save-btn" disabled>RAW DATA 儲存</button></div></article></section>
+</main>
+<footer><span>臺灣運動健康科技學會</span><span>© 2026 BarPath Lab · ALL RIGHTS RESERVED.</span></footer>
+<dialog id="helpDialog"><button class="dialog-close" id="closeHelp">×</button><h2>操作與算法</h2><p>將槓片完整放入畫面，設定尺度後開始分析。系統以影像追蹤中心估算位移與速度。</p><ul><li>固定相機可降低透視與晃動誤差</li><li>槓片輪廓清楚可提高追蹤品質</li><li>分析結果請搭配影片人工確認</li></ul></dialog>
+<script src="app.js"></script>
+</body></html>
